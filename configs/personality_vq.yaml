@@ -1,0 +1,65 @@
+# Personality VQ pretraining config. docs/personality_vq.md §4-§7 참조.
+seed: 42
+device: auto   # auto | cpu | cuda
+
+data:
+  participants_csv: data/participants.csv
+  preprocessor: artifacts/personality_vq/preprocessor.pkl
+  val_ratio: 0.1
+  noise_std_train: 0.02   # §3.2 dynamic Gaussian noise std
+  noise_std_val: 0.0
+  batch_size: 32
+  num_workers: 0          # 2k samples 5D — 단일 워커로 충분
+
+model:
+  vq:
+    input_dim: 5
+    code_dim: 16
+    hidden_dim: 64
+    num_codes: 32
+    commitment_beta: 0.25
+    ema_decay: 0.99
+    ema_epsilon: 1.0e-5
+    use_ema: true
+    dead_code_threshold: 0.01
+  residual:
+    input_dim: 5
+    hidden_dim: 64
+    residual_dim: 16
+    max_norm: 0.3
+    alpha_residual: 0.3
+
+loss:
+  # docs/personality_vq.md §5
+  lambda_recon: 1.0
+  lambda_commit: 1.0       # commitment 는 vq 내부 beta 로 이미 0.25 가중됨
+  lambda_vq: 1.0           # EMA 모드에서는 vq_loss=0 이므로 무효
+  lambda_diversity: 0.01
+  lambda_usage_balance: 0.01
+
+train:
+  epochs: 200
+  optimizer: adamw
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  log_every: 50            # step 단위
+  checkpoint_dir: checkpoints/personality_vq
+
+  dead_reset:
+    enable: true
+    start_epoch: 5          # 초반 warmup 동안은 reset 하지 않는다
+    candidate_buffer_size: 1024
+
+  early_stopping:
+    enable: false           # 200 epoch 풀학습 실험에서는 끈다
+    patience: 30            # epoch 단위
+    min_active_ratio: 0.5   # 이 미만이면 best 로 채택하지 않는다
+
+wandb:
+  enable: true                   # false 면 로컬 JSONL 로그만 남는다
+  project: personality_codebook
+  entity: null                   # null 이면 기본 entity 사용 (wandb login 계정)
+  run_name: null                 # null 이면 wandb 가 자동 생성
+  tags: ["personality_vq"]
+  mode: online                   # online | offline | disabled

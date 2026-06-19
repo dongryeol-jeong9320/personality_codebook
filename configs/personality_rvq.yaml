@@ -1,0 +1,59 @@
+# Personality RVQ-VAE pretraining config. models/personality_rvq.py 참조.
+seed: 42
+device: auto
+
+data:
+  participants_csv: data/participants.csv
+  preprocessor: artifacts/personality_vq/preprocessor.pkl
+  val_ratio: 0.1
+  noise_std_train: 0.02
+  noise_std_val: 0.0
+  batch_size: 32
+  num_workers: 0
+
+model:
+  rvq:
+    input_dim: 5
+    code_dim: 32              # 단일 VQ winning config 와 동일
+    hidden_dim: 128
+    num_levels: 4             # rq-vae-transformer 와 같은 4-level RVQ
+    num_codes_per_level: 32   # 사용자 요청: K=32 (level 당). 실효 K^N = 32^4 ≈ 1M
+    commitment_beta: 0.5      # winning config 의 값
+    ema_decay: 0.95
+    ema_epsilon: 1.0e-5
+    use_ema: true
+    dead_code_threshold: 0.01
+
+loss:
+  lambda_recon: 1.0
+  lambda_commit: 1.0
+  lambda_vq: 1.0              # EMA 모드에서는 0
+  lambda_diversity: 0.01
+  lambda_usage_balance: 0.01
+
+train:
+  epochs: 200
+  optimizer: adamw
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  log_every: 100
+  checkpoint_dir: checkpoints/personality_rvq
+
+  dead_reset:
+    enable: true
+    start_epoch: 5
+    candidate_buffer_size: 1024
+
+  early_stopping:
+    enable: false
+    patience: 30
+    min_active_ratio: 0.5
+
+wandb:
+  enable: true
+  project: personality_codebook
+  entity: null
+  run_name: rvq_k32_n4
+  tags: ["rvq", "k32_per_level", "n4"]
+  mode: online

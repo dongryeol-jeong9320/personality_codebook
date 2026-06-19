@@ -1,0 +1,7 @@
+{
+  "best_val_recon": null,
+  "best_epoch": -1,
+  "total_epochs": 1,
+  "total_steps": 5,
+  "checkpoint_dir": "checkpoints/personality_vq"
+}

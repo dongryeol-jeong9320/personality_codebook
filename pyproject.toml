@@ -1,0 +1,29 @@
+[project]
+dependencies = []
+name = "personality_codebook"
+requires-python = ">= 3.11"
+version = "0.1.0"
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+# 모듈 디렉터리는 src/ 아래에 둔다 (models, datasets, preprocess, eval, scripts).
+# PYTHONPATH 를 활성화 시 자동 주입해, 어떤 디렉터리에서 pixi 를 실행해도
+# `from models.personality_vq import ...` 같은 import 가 그대로 작동하도록 한다.
+[tool.pixi.activation.env]
+PYTHONPATH = "$PIXI_PROJECT_ROOT/src"
+
+[tool.pixi.tasks]
+
+[tool.pixi.dependencies]
+python = "3.11.*"
+pandas = ">=3.0.3,<4"
+numpy = ">=2.4.5,<3"
+scikit-learn = ">=1.8.0,<2"
+scipy = ">=1.17.1,<2"
+matplotlib = ">=3.10.9,<4"
+pytorch = ">=2.10.0,<3"
+joblib = ">=1.5.3,<2"
+pyyaml = ">=6.0.3,<7"
+wandb = ">=0.26.1,<0.27"

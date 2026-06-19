@@ -1,0 +1,8 @@
+{
+  "n_samples": 2347,
+  "K_a": 32,
+  "K_b": 32,
+  "ari": 0.4876,
+  "nmi": 0.6625,
+  "centroid_spearman_raw": 0.8812
+}

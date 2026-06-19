@@ -1,0 +1,12 @@
+{
+  "n_samples": 2347,
+  "n_trials": 10,
+  "switch_ratio_std0.02": 0.014,
+  "switch_ratio_std0.02_std": 0.0018,
+  "switch_ratio_std0.05": 0.038,
+  "switch_ratio_std0.05_std": 0.0025,
+  "switch_ratio_std0.1": 0.0854,
+  "switch_ratio_std0.1_std": 0.0053,
+  "switch_ratio_std0.2": 0.1874,
+  "switch_ratio_std0.2_std": 0.0053
+}

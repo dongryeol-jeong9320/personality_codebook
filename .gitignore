@@ -1,0 +1,12 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# Run artifacts
+wandb/
+logs/
+
+# Python caches
+__pycache__/
+*.py[codz]
+.ruff_cache/

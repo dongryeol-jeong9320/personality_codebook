@@ -1,0 +1,10 @@
+{
+  "best_val_recon": 0.016545445766854794,
+  "best_epoch": 100,
+  "total_epochs": 200,
+  "total_steps": 13200,
+  "checkpoint_dir": "checkpoints/personality_rvq",
+  "num_levels": 4,
+  "num_codes_per_level": 32,
+  "effective_codebook_size": 1048576
+}

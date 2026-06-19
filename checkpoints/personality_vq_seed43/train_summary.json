@@ -1,0 +1,7 @@
+{
+  "best_val_recon": 0.2674985861270986,
+  "best_epoch": 149,
+  "total_epochs": 200,
+  "total_steps": 13200,
+  "checkpoint_dir": "checkpoints/personality_vq_seed43"
+}

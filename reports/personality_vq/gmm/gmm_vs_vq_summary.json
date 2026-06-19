@@ -1,0 +1,61 @@
+{
+  "vq_K": 32,
+  "gmm_Ks": [
+    32,
+    64
+  ],
+  "rows": [
+    {
+      "model": "gmm_k32",
+      "kind": "gmm",
+      "K": 32,
+      "active_codes": 32,
+      "active_ratio": 1.0,
+      "min_usage_ratio": 0.0064,
+      "max_usage_ratio": 0.0758,
+      "perplexity": 27.666,
+      "silhouette": -0.0067,
+      "recon_mse_transformed": 0.35233,
+      "recon_mse_raw": 0.14223,
+      "within_cluster_var": 1.74628,
+      "between_centroid_dist": 2.5859
+    },
+    {
+      "model": "gmm_k64",
+      "kind": "gmm",
+      "K": 64,
+      "active_codes": 64,
+      "active_ratio": 1.0,
+      "min_usage_ratio": 0.003,
+      "max_usage_ratio": 0.0345,
+      "perplexity": 56.202,
+      "silhouette": -0.0019,
+      "recon_mse_transformed": 0.26725,
+      "recon_mse_raw": 0.10831,
+      "within_cluster_var": 1.32994,
+      "between_centroid_dist": 2.82562
+    },
+    {
+      "model": "vq_k32",
+      "kind": "vq",
+      "K": 32,
+      "active_codes": 32,
+      "active_ratio": 1.0,
+      "min_usage_ratio": 0.0004,
+      "max_usage_ratio": 0.0865,
+      "perplexity": 25.919,
+      "silhouette": 0.1528,
+      "recon_mse_transformed": 0.8859,
+      "recon_mse_raw": 0.09942,
+      "within_cluster_var": 1.21306,
+      "between_centroid_dist": 3.14895
+    }
+  ],
+  "paired_gmm_for_tsne": "gmm_k32",
+  "outputs": [
+    "gmm_usage_k32.png",
+    "gmm_usage_k64.png",
+    "gmm_vs_vq_centroid_tsne.png",
+    "gmm_vs_vq_table.csv"
+  ]
+}

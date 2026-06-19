@@ -1,0 +1,20 @@
+{
+  "num_codes": 32,
+  "active_codes": 29,
+  "active_ratio": 0.90625,
+  "min_usage_ratio": 0.0,
+  "max_usage_ratio": 0.08085106313228607,
+  "had_samples": true,
+  "outputs": [
+    "codebook_only.png",
+    "codebook_table.csv",
+    "codebook_with_data.png",
+    "per_code_trait_dist.png",
+    "per_trait_A.png",
+    "per_trait_C.png",
+    "per_trait_E.png",
+    "per_trait_N.png",
+    "per_trait_O.png",
+    "tsne_summary.json"
+  ]
+}

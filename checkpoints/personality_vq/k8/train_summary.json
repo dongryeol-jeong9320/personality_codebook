@@ -1,0 +1,7 @@
+{
+  "best_val_recon": 0.4048968895445479,
+  "best_epoch": 16,
+  "total_epochs": 200,
+  "total_steps": 13200,
+  "checkpoint_dir": "checkpoints/personality_vq/k8"
+}
